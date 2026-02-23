@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #2f9b3e;
+    /* farm green */
+    --accent: #ff6f3c;
+    /* warm orange accent */
+    --bg-gradient-light: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+    --bg-gradient-dark: linear-gradient(135deg, #020617 0%, #064e3b 100%);
+    --card-light: #ffffff;
+    --card-dark: #2d3748;
+    --text-light: #1e293b;
+    --text-dark: #f8fafc;
+    --muted-light: #64748b;
+    --muted-dark: #94a3b8;
+    --border-light: #e2e8f0;
+    --border-dark: #4a5568;
+  }
+
+  body {
+    @apply font-sans antialiased min-h-screen text-slate-800 transition-colors duration-300;
+    background: var(--bg-gradient-light);
+    background-attachment: fixed;
+  }
+
+  body.dark {
+    @apply text-slate-100;
+    background: var(--bg-gradient-dark);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg bg-transparent border-transparent text-slate-600 font-medium cursor-pointer transition-all duration-200 hover:-translate-y-px hover:opacity-90;
+  }
+
+  body.dark .btn {
+    @apply text-slate-300;
+  }
+
+  .btn.primary {
+    @apply bg-emerald-600 text-white shadow-md shadow-emerald-600/20;
+  }
+
+  .btn.accent {
+    @apply bg-orange-500 text-white;
+  }
+
+  .btn.small {
+    @apply px-2.5 py-1.5 text-sm;
+  }
+
+  .card {
+    @apply bg-white rounded-[10px] shadow-[0px_2px_8px_rgba(0,0,0,0.1)] transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0px_4px_12px_rgba(0,0,0,0.15)] flex flex-col justify-between p-5;
+  }
+
+  body.dark .card {
+    @apply bg-slate-800 border-slate-700 shadow-black/20;
+  }
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
